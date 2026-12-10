@@ -6,40 +6,20 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
+# D108: CI runs the repo's own ./test.sh (black, ruff, compile, pytest, venv/pin checks)
+# after ./init.sh builds venv/ from the pinned requirements.txt.
 jobs:
-  build:
-
-    runs-on: ubuntu-latest
-
+  test-sh:
+    runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v3
-
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: 3.9
-
-    - name: Create and activate virtual environment
-      run: |
-        python -m venv venv
-        source venv/bin/activate
-
-    - name: Install dependencies
-      run: |
-        pip install --upgrade pip
-        pip install -r requirements.txt
-
-    - name: Check code formatting with black
-      run: |
-        source venv/bin/activate
-        black --check .
-
-    - name: Lint with ruff
-      run: |
-        source venv/bin/activate
-        ruff .
-
-    - name: Run pytest
-      run: |
-        source venv/bin/activate
-        pytest
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Set up
+        run: ./init.sh
+      - name: Test suite
+        run: ./test.sh

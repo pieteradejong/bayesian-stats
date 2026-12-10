@@ -18,8 +18,8 @@ echo "== python: $("$PY" --version)"
 
 echo "== deps: venv matches requirements.txt"
 "$PY" -m pip check
-"$PY" -m pip install --quiet --disable-pip-version-check --dry-run --no-deps -r requirements.txt 2>&1 \
-  | grep -q 'Would install' && { echo "venv is missing pinned packages; run ./init.sh" >&2; exit 1; } || true
+dry="$("$PY" -m pip install --quiet --disable-pip-version-check --dry-run --no-deps -r requirements.txt 2>&1 || true)"
+if grep -q 'Would install' <<<"$dry"; then echo "venv is missing pinned packages; run ./init.sh" >&2; exit 1; fi
 
 echo "== secrets: no tracked .env"
 tracked="$(git ls-files | grep -E '(^|/)\.env(\..+)?$' | grep -vE '\.env\.(example|template)$' || true)"
