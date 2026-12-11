@@ -11,6 +11,7 @@ All notable changes to this project are documented here, in
 
 ### Changed
 
+- `test.sh` runs on the verbose runner (dotfiles D111): preamble, [n/N] steps, last output lines, state emoji; `-v` streams (default under CI), `-q`, `--list`, `<step>`, `NO_EMOJI=1`.
 - CI runs `./init.sh` and `./test.sh` on Python 3.12 with SHA-pinned actions, replacing its own
   black/ruff/pytest steps (D108).
 
